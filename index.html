@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credits Dashboard</title>
+  <link rel="icon" type="image/png" href="https://sprouts.ai/_next/static/media/logo-icon.51debca5.png">
+  <style>
+    :root {
+      --bg: #f4f8f4;
+      --panel: rgba(255, 255, 255, 0.92);
+      --panel-strong: #ffffff;
+      --text: #14261d;
+      --muted: #5f7167;
+      --line: rgba(20, 38, 29, 0.10);
+      --accent: #ef7f4d;
+      --accent-soft: rgba(239, 127, 77, 0.12);
+      --highlight: #1f7a53;
+      --warn: #c95d33;
+      --shadow: 0 24px 60px rgba(26, 61, 43, 0.10);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Satoshi", "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(239, 127, 77, 0.18), transparent 26%),
+        radial-gradient(circle at top right, rgba(31, 122, 83, 0.20), transparent 28%),
+        linear-gradient(180deg, #fbfefb 0%, #f1f8f2 100%);
+    }
+
+    .shell {
+      width: min(1280px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 32px 0 48px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero-panel,
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius);
+    }
+
+    .hero-panel {
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -110px auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(239, 127, 77, 0.20), transparent 65%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(240, 248, 242, 0.9);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-lockup img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 6px;
+      box-shadow: 0 8px 20px rgba(26, 61, 43, 0.08);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      margin-top: 14px;
+      font-size: clamp(2rem, 2.6vw, 3.1rem);
+      line-height: 1;
+      max-width: 13ch;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      max-width: 58ch;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .hero-copy {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .hero-alert {
+      min-width: 260px;
+      max-width: 320px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 242, 236, 0.98), rgba(255, 248, 244, 0.96));
+      border: 1px solid rgba(201, 93, 51, 0.14);
+      box-shadow: 0 18px 40px rgba(201, 93, 51, 0.08);
+    }
+
+    .hero-alert.hidden {
+      display: none;
+    }
+
+    .hero-alert-title {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--warn);
+      margin-bottom: 10px;
+    }
+
+    .hero-alert-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .hero-alert-list.single {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-alert-item {
+      display: grid;
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .hero-alert-item strong {
+      font-size: 0.92rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .hero-alert-item span {
+      color: var(--warn);
+      font-size: 0.84rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .mini-stat {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(247, 252, 248, 0.96);
+      border: 1px solid rgba(20, 38, 29, 0.06);
+    }
+
+    .mini-stat label,
+    .stat-card label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .mini-stat strong,
+    .stat-card strong {
+      display: block;
+      font-size: 1.75rem;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .mini-stat span,
+    .stat-card span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .status-stack {
+      display: grid;
+      gap: 14px;
+      padding: 22px;
+    }
+
+    .status-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .status-heading {
+      display: grid;
+      gap: 10px;
+    }
+
+    .status-heading h2 {
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill.good {
+      background: rgba(31, 122, 83, 0.12);
+      color: var(--highlight);
+    }
+
+    .pill.bad {
+      background: rgba(201, 93, 51, 0.13);
+      color: var(--warn);
+    }
+
+    .card {
+      padding: 22px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card-title h2 {
+      font-size: 1.3rem;
+      letter-spacing: -0.03em;
+    }
+
+    .card-title p {
+      margin-top: 6px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.94rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      align-items: end;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      min-width: 150px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .date-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+      flex: 1 1 720px;
+    }
+
+    .date-filter-row .field,
+    .date-filter-row .filter-group {
+      margin: 0;
+    }
+
+    .date-filter-row .field {
+      min-width: 160px;
+    }
+
+    .date-filter-row > .field:first-child {
+      min-width: 190px;
+    }
+
+    .date-filter-row input,
+    .date-filter-row select,
+    .chip-button,
+    .filters button {
+      min-height: 38px;
+      padding-top: 9px;
+      padding-bottom: 9px;
+    }
+
+    .date-filter-row .filter-group .field {
+      min-width: 160px;
+    }
+
+    .checkbox-panel {
+      margin-bottom: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(252,245,239,0.8));
+      border: 1px solid rgba(84, 65, 51, 0.08);
+    }
+
+    .checkbox-panel h3 {
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .checkbox-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .chip-button {
+      border: 1px solid rgba(84, 65, 51, 0.12);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    .checkbox-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .checkbox-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(84, 65, 51, 0.08);
+      font-size: 0.88rem;
+    }
+
+    .checkbox-chip input {
+      width: auto;
+      margin: 0;
+    }
+
+    input,
+    select,
+    button {
+      font: inherit;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--panel-strong);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text);
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #1f7a53, #16563b);
+      color: white;
+      cursor: pointer;
+      align-self: end;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(243,250,245,0.98));
+      border: 1px solid rgba(20, 38, 29, 0.07);
+    }
+
+    .chart-card {
+      position: relative;
+      padding: 18px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(242,249,244,0.75));
+      border: 1px solid rgba(20, 38, 29, 0.07);
+    }
+
+    .chart-scroll {
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .chart {
+      min-width: 680px;
+    }
+
+    .chart-grid {
+      display: grid;
+      gap: 14px;
+      min-width: 680px;
+    }
+
+    .mini-chart-card {
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(20, 38, 29, 0.07);
+    }
+
+    .mini-chart-card h3 {
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .mini-chart-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .mini-chart-stat {
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(243, 250, 245, 0.95);
+      border: 1px solid rgba(20, 38, 29, 0.06);
+    }
+
+    .mini-chart-stat label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .mini-chart-stat strong {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.1;
+    }
+
+    .mini-chart-stat span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.3;
+    }
+
+    .chart svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      min-width: 150px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(29, 26, 23, 0.92);
+      color: white;
+      box-shadow: 0 18px 40px rgba(29, 26, 23, 0.22);
+      opacity: 0;
+      transform: translate(-50%, calc(-100% - 14px));
+      transition: opacity 120ms ease;
+      z-index: 2;
+    }
+
+    .chart-tooltip strong {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+
+    .chart-tooltip span {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .page-footer {
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(20, 38, 29, 0.07);
+      box-shadow: var(--shadow);
+    }
+
+    .embed-section {
+      margin-top: 20px;
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(20, 38, 29, 0.07);
+      box-shadow: var(--shadow);
+    }
+
+    .embed-frame {
+      margin-top: 16px;
+      min-height: 420px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #172018;
+      border: 1px solid rgba(20, 38, 29, 0.08);
+    }
+
+    .embed-empty {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(248, 252, 249, 0.96);
+      border: 1px solid rgba(20, 38, 29, 0.08);
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .embed-empty.error {
+      background: rgba(255, 242, 236, 0.96);
+      border-color: rgba(201, 93, 51, 0.16);
+      color: var(--warn);
+    }
+
+    .footer-sources {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .footer-source {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(248, 252, 249, 0.96);
+      border: 1px solid rgba(20, 38, 29, 0.07);
+    }
+
+    .footer-source strong,
+    .footer-source span {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .footer-source span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .waterfall-section {
+      margin-top: 20px;
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(20, 38, 29, 0.07);
+      box-shadow: var(--shadow);
+    }
+
+    .waterfall-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .waterfall-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .waterfall-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(243,250,245,0.98));
+      border: 1px solid rgba(20, 38, 29, 0.07);
+    }
+
+    .waterfall-card h3 {
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .waterfall-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .waterfall-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(248, 252, 249, 0.96);
+      border: 1px solid rgba(20, 38, 29, 0.06);
+      position: relative;
+    }
+
+    .waterfall-item:not(:last-child)::after {
+      content: "↓";
+      position: absolute;
+      left: 22px;
+      bottom: -15px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .waterfall-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: white;
+      padding: 4px;
+      border: 1px solid rgba(20, 38, 29, 0.08);
+      flex: 0 0 auto;
+    }
+
+    .waterfall-item span {
+      font-size: 0.92rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .charges-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(243,250,245,0.98));
+      border: 1px solid rgba(20, 38, 29, 0.07);
+    }
+
+    .charges-card h3 {
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .charges-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .charges-table th,
+    .charges-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(20, 38, 29, 0.08);
+      font-size: 0.9rem;
+    }
+
+    .charges-table th {
+      text-align: left;
+      color: var(--text);
+      background: rgba(31, 122, 83, 0.12);
+    }
+
+    .charges-table th:nth-child(2),
+    .charges-table th:nth-child(3),
+    .charges-table td:nth-child(2),
+    .charges-table td:nth-child(3) {
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .status-list,
+    .table-wrap {
+      display: grid;
+      gap: 10px;
+    }
+
+    .status-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
+    .status-row {
+      display: grid;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(248, 252, 249, 0.96);
+      border: 1px solid rgba(20, 38, 29, 0.07);
+      align-content: start;
+      min-height: 132px;
+    }
+
+    .status-row strong {
+      font-size: 0.98rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .status-meta {
+      display: grid;
+      gap: 6px;
+    }
+
+    .status-meta span {
+      color: var(--muted);
+      font-size: 0.88rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .status-row > div:first-child span {
+      display: block;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .tight-copy {
+      max-width: 34ch;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px 8px;
+      border-bottom: 1px solid rgba(84, 65, 51, 0.08);
+      font-size: 0.94rem;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .empty,
+    .loading,
+    .error {
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(248, 252, 249, 0.96);
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .error {
+      color: var(--warn);
+      background: rgba(173, 77, 57, 0.09);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-stats,
+      .stat-grid,
+      .status-list,
+      .footer-sources,
+      .waterfall-grid,
+      .waterfall-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .chart-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-chart-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-top {
+        flex-direction: column;
+      }
+
+      .hero-alert {
+        min-width: 0;
+        max-width: none;
+        width: 100%;
+      }
+
+      .hero-alert-list {
+        grid-template-columns: 1fr;
+      }
+
+      .card-header,
+      .status-header {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-panel">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <div class="brand-lockup">
+              <img src="https://sprouts.ai/_next/static/media/logo-icon.51debca5.png" alt="Sprouts logo">
+              <div class="eyebrow">Sprouts Credits Dashboard</div>
+            </div>
+            <h1>Credits in motion, day by day.</h1>
+            <p class="subtitle">
+              A live view of daily credit consumption, current partner balances, and health signals.
+            </p>
+          </div>
+          <aside id="heroAlert" class="hero-alert hidden">
+            <div class="hero-alert-title">Attention Needed</div>
+            <div id="heroAlertList" class="hero-alert-list"></div>
+          </aside>
+        </div>
+        <div class="hero-stats">
+          <div class="mini-stat">
+            <label>Credits Consumed Yesterday</label>
+            <strong id="heroLatestConsumption">-</strong>
+            <span id="heroLatestConsumptionDate">Waiting for sheet data</span>
+          </div>
+          <div class="mini-stat">
+            <label>Credits Left Today</label>
+            <strong id="heroCreditsLeft">-</strong>
+            <span id="heroCreditsLeftDate">Waiting for sheet data</span>
+          </div>
+          <div class="mini-stat">
+            <label>Flagged Vendors</label>
+            <strong id="heroFlaggedCount">-</strong>
+            <span id="heroFlaggedSummary">Waiting for sheet data</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom: 20px;">
+        <div class="card-header">
+          <div class="card-title">
+            <h2>Consumption Report</h2>
+            <p>Filter daily consumption by partner. Consumption dates are shifted back by one day because the data refreshes at 5:30 AM IST.</p>
+          </div>
+        </div>
+
+        <div class="filters">
+          <div class="date-filter-row">
+            <div class="field">
+              <label for="dateFilterMode">Date</label>
+              <select id="dateFilterMode">
+                <option value="single">Specific Date</option>
+                <option value="range">Custom Range</option>
+                <option value="3">Last 3 Days</option>
+                <option value="7">Last 7 Days</option>
+                <option value="30">Last 30 Days</option>
+                <option value="90">Last 90 Days</option>
+                <option value="all">All Data</option>
+              </select>
+            </div>
+            <div id="singleDateGroup" class="field">
+              <label for="usageDate">Specific Date</label>
+              <input id="usageDate" type="date" aria-label="Selected date">
+            </div>
+            <div id="rangeDateGroup" class="filter-group hidden">
+              <div class="field">
+                <label for="rangeStartDate">Start Date</label>
+                <input id="rangeStartDate" type="date" aria-label="Start date">
+              </div>
+              <div class="field">
+                <label for="rangeEndDate">End Date</label>
+                <input id="rangeEndDate" type="date" aria-label="End date">
+              </div>
+            </div>
+            <button id="resetFilters" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="checkbox-panel">
+          <h3>Partners</h3>
+          <div class="checkbox-toolbar">
+            <button id="toggleAllVendors" class="chip-button" type="button">Select All</button>
+          </div>
+          <div id="vendorFilters" class="checkbox-grid"></div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <label>Total Consumed</label>
+            <strong id="totalConsumed">-</strong>
+            <span>Across the selected day or range</span>
+          </div>
+          <div class="stat-card">
+            <label>Average / Day</label>
+            <strong id="avgConsumed">-</strong>
+            <span>Average total consumption per day</span>
+          </div>
+          <div class="stat-card">
+            <label>Peak Day</label>
+            <strong id="peakConsumed">-</strong>
+            <span id="peakConsumedDate">No date yet</span>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div id="chartTooltip" class="chart-tooltip" aria-hidden="true"></div>
+          <div class="chart-scroll">
+            <div id="consumptionChart" class="chart">
+              <div class="loading">Preparing daily consumption chart.</div>
+            </div>
+          </div>
+          <div id="consumptionNote" class="chart-note">The chart will update when the live sheet data is available.</div>
+        </div>
+
+    </section>
+
+    <section class="card" style="margin-bottom: 20px;">
+        <div class="status-header" style="margin-bottom: 16px;">
+          <div class="status-heading">
+            <div class="eyebrow">Current Status</div>
+            <h2>Credits Left</h2>
+            <div id="statusSummary" class="muted">Checking the current status rows from your abnormality tab.</div>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 16px; max-width: 260px;">
+          <label for="creditsDateSelect">Choose Day</label>
+          <select id="creditsDateSelect"></select>
+        </div>
+        <div id="statusList" class="status-list">
+          <div class="loading">Loading live data from Google Sheets.</div>
+        </div>
+    </section>
+
+    <section class="waterfall-section">
+      <div class="card-title">
+        <h2>Default Waterfall Model</h2>
+        <p class="tight-copy">Default provider sequence for email and phone enrichment.</p>
+      </div>
+      <div class="waterfall-layout">
+        <div class="waterfall-grid">
+          <div class="waterfall-card">
+            <h3>For Email</h3>
+            <div id="emailWaterfall" class="waterfall-list"></div>
+          </div>
+          <div class="waterfall-card">
+            <h3>For Phone</h3>
+            <div id="phoneWaterfall" class="waterfall-list"></div>
+          </div>
+        </div>
+        <div class="charges-card">
+          <h3>Credit Charges of Partners</h3>
+          <table class="charges-table">
+            <thead>
+              <tr>
+                <th>Vendor Name</th>
+                <th>Credits for Email</th>
+                <th>Credits for Phone</th>
+              </tr>
+            </thead>
+            <tbody id="partnerChargesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="embed-section">
+      <div class="card-title">
+        <h2>Analytics Dashboard</h2>
+        <p class="tight-copy">Embedded Sprouts analytics view.</p>
+      </div>
+      <div id="metabaseEmbedState" class="embed-empty">Loading embedded analytics dashboard.</div>
+      <div id="metabaseEmbedFrame" class="embed-frame hidden"></div>
+    </section>
+
+    <footer class="page-footer">
+      <div class="card-title">
+        <h2>Data Sources</h2>
+        <p class="tight-copy">These views match the source sheet structure and link back to each tab.</p>
+      </div>
+      <div class="footer-sources">
+        <div class="footer-source">
+          <div>
+            <strong>Consumption report</strong>
+            <span>Daily credits consumed</span>
+          </div>
+          <a class="pill" href="https://docs.google.com/spreadsheets/d/11BnpI8KiJnqinSomIJ8ZOs5dN2JjqDKiXZro--C3oZk/edit?gid=221407824#gid=221407824" target="_blank" rel="noreferrer">Source</a>
+        </div>
+        <div class="footer-source">
+          <div>
+            <strong>Daily Tracker | Credits Left</strong>
+            <span>Remaining credits by day</span>
+          </div>
+          <a class="pill" href="https://docs.google.com/spreadsheets/d/11BnpI8KiJnqinSomIJ8ZOs5dN2JjqDKiXZro--C3oZk/edit?gid=896048149#gid=896048149" target="_blank" rel="noreferrer">Source</a>
+        </div>
+        <div class="footer-source">
+          <div>
+            <strong>Normal/Abnormal/Critiacally Abnormal</strong>
+            <span>Most recent abnormality status</span>
+          </div>
+          <a class="pill" href="https://docs.google.com/spreadsheets/d/11BnpI8KiJnqinSomIJ8ZOs5dN2JjqDKiXZro--C3oZk/edit?gid=891825616#gid=891825616" target="_blank" rel="noreferrer">Source</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="https://analytics.sprouts.ai/app/embed.js"></script>
+  <script>
+    function defineMetabaseConfig(config) {
+      window.metabaseConfig = config;
+    }
+
+    defineMetabaseConfig({
+      theme: {
+        preset: "dark",
+      },
+      isGuest: true,
+      instanceUrl: "https://analytics.sprouts.ai",
+    });
+  </script>
+  <script>
+    const SHEET_ID = "11BnpI8KiJnqinSomIJ8ZOs5dN2JjqDKiXZro--C3oZk";
+    const TABS = {
+      consumption: "Consumption report",
+      creditsLeft: "Daily Tracker | Credits Left",
+      abnormality: "Normal/Abnormal/Critiacally Abnormal",
+    };
+    const TAB_LINKS = {
+      creditsLeft: "https://docs.google.com/spreadsheets/d/11BnpI8KiJnqinSomIJ8ZOs5dN2JjqDKiXZro--C3oZk/edit?gid=896048149#gid=896048149",
+      consumption: "https://docs.google.com/spreadsheets/d/11BnpI8KiJnqinSomIJ8ZOs5dN2JjqDKiXZro--C3oZk/edit?gid=221407824#gid=221407824",
+      abnormality: "https://docs.google.com/spreadsheets/d/11BnpI8KiJnqinSomIJ8ZOs5dN2JjqDKiXZro--C3oZk/edit?gid=891825616#gid=891825616",
+    };
+    const WATERFALL_MODELS = {
+      email: [
+        { name: "Sprouts DB", logo: "https://sprouts.ai/_next/static/media/logo-icon.51debca5.png" },
+        { name: "Findymail", logo: "https://media.licdn.com/dms/image/v2/D4E0BAQERyREXj6dagQ/company-logo_200_200/company-logo_200_200/0/1737394681510/findymail_logo?e=1775088000&v=beta&t=BBakwcbLxUVUcUEjEaJrUOcI0fjWIi9I1sQ16mYlESQ" },
+        { name: "Icypeas", logo: "https://media.licdn.com/dms/image/v2/C4D0BAQE4AkdUI-VQeg/company-logo_200_200/company-logo_200_200/0/1679929060510/icypeas_logo?e=1775088000&v=beta&t=cxBjKcQZWsFBgsTPPvubNnXyx8nlp56KJC4rAjsDWYc" },
+        { name: "Datagma", logo: "https://pxl.sprouts.ai/we_icons/datagma-db.svg" },
+        { name: "Surfe", logo: "https://media.licdn.com/dms/image/v2/D4E0BAQE35cT3E3ttMw/company-logo_200_200/B4EZijsNsbHEAI-/0/1755092933798/surfe_logo?e=1775088000&v=beta&t=furTMUH-vDTbbAiSM168HWr33to12TSoVqnJz-DQ0Sk" },
+        { name: "Dropcontact", logo: "https://media.licdn.com/dms/image/v2/D4D0BAQGggGIhK1705A/company-logo_200_200/B4DZbUNiDvH8AI-/0/1747317039900/dropcontactio_logo?e=1775088000&v=beta&t=oOBxcOlroRi8LfFrDWOHF18CSQxFypvqg6syi6NYsak" },
+        { name: "Leadmagic", logo: "https://media.licdn.com/dms/image/v2/D560BAQGkshMOkkvjrQ/company-logo_200_200/B56ZxPAX4LIoAI-/0/1770852024913/leadmagichq_logo?e=1775088000&v=beta&t=77tEzMrpcX7oBagpEeiMmK2Y_FdLX5km0J4U_wmm45g" },
+        { name: "Prospeo", logo: "https://pxl.sprouts.ai/we_icons/prospeo-db.svg" },
+      ],
+      phone: [
+        { name: "Sprouts DB", logo: "https://sprouts.ai/_next/static/media/logo-icon.51debca5.png" },
+        { name: "ContactOut", logo: "https://contactout.com/favicon.ico" },
+        { name: "Wiza", logo: "https://www.wiza.co/favicon.ico" },
+        { name: "Prospeo", logo: "https://pxl.sprouts.ai/we_icons/prospeo-db.svg" },
+        { name: "Leadmagic", logo: "https://media.licdn.com/dms/image/v2/D560BAQGkshMOkkvjrQ/company-logo_200_200/B56ZxPAX4LIoAI-/0/1770852024913/leadmagichq_logo?e=1775088000&v=beta&t=77tEzMrpcX7oBagpEeiMmK2Y_FdLX5km0J4U_wmm45g" },
+      ],
+    };
+    const PARTNER_CREDIT_CHARGES = [
+      { vendor: "Findy", email: "1", phone: "-" },
+      { vendor: "Icypeas", email: "1", phone: "-" },
+      { vendor: "Datagma", email: "1", phone: "-" },
+      { vendor: "Surfe", email: "1", phone: "-" },
+      { vendor: "Dropcontact", email: "1", phone: "-" },
+      { vendor: "Contact Out", email: "-", phone: "1" },
+      { vendor: "Wiza", email: "2", phone: "5" },
+      { vendor: "Lead Magic", email: "1", phone: "5" },
+      { vendor: "Forager", email: "-", phone: "15" },
+      { vendor: "Prospeo", email: "1", phone: "10" },
+    ];
+    const TAB_GIDS = {
+      consumption: "221407824",
+      creditsLeft: "896048149",
+      abnormality: "891825616",
+    };
+    const CONSUMPTION_DATA = [["MAX of Consumption","vendor","","","","","","","","","","","","","","","",""],["date","","Buffalo","Capsicum","Contact Out","Datagma","Dropcontact","Findy","Forager","Hunter","Icy Peas","Lead Magic","PredictLeads","Prospeo","Rocket Reach","Signal Hire","Surfe","Wiza"],["12/31/2025","","5906","","291","148","0","2749","405","150647","0","271","","0","0","-134","1288","7952"],["12/30/2025","","-967779","","2764","402","0","9716","46425","0","0","9428","","0","0","10","2536","42516"],["12/29/2025","","72","","153","56","0","248","90","0","0","50","","0","0","0","612","753"],["12/28/2025","","732","","167","32","0","1914","60","0","0","43","","0","0","0","1448","374"],["12/27/2025","","2346","","4537","61","0","1587","16080","0","0","728","","0","0","11","1722","11854"],["12/26/2025","","1504","","161","163","0","215","15","0","0","63","","0","0","0","1076","273"],["12/25/2025","","7048","","366","116","0","2951","3135","0","0","1399","","0","0","6","1158","3256"],["12/24/2025","","16476","","9486","565","0","12494","103185","0","0","6492","","23321","0","1","8867","58951"],["12/23/2025","","-28268","","1450","122","0","1471","16725","0","0","2304","","4537","0","34","886","13174"],["12/22/2025","","65334","","182","841","0","92","60","0","0","-49657","","2637","0","2","1855","1042"],["12/21/2025","","0","","176","229","0","-86291","105","0","5798","153","","4682","0","0","6485","1872"],["12/20/2025","","5095","","2452","204","0","3423","3990","0","382","681","","2919","0","14","1941","13506"],["12/19/2025","","12890","","471","302","0","2255","285","0","435","393","","6064","0","7","1242","16548"],["12/18/2025","","1124","","403","65","0","603","75","0","265","90","","1159","0","13","202","925"],["12/17/2025","","2966","","573","27","0","966","-618955","0","356","488","","971","0","1","600","2295"],["12/16/2025","","19862","","2003","111","0","7685","4440","0","680","2455","","-46290","0","2","2012","4750"],["12/15/2025","","0","","142","9","0","46","75","0","74","2","","0","0","0","73","82"],["12/14/2025","","60","","114","37","0","74","120","0","32","40","","0","0","0","112","133"],["12/13/2025","","1493","","338","40","0","929","495","0","102","91","","0","0","2","502","4612"],["12/12/2025","","6016","","1729","71","0","1302","4530","0","392","1238","","0","0","8","773","14605"],["12/11/2025","","18301","","3824","146","0","3785","12750","0","778","1448","","0","0","2","2337","33545"],["12/10/2025","","23405","","1428","117","0","3324","615","0","624","241","","0","0","2","2463","7439"],["12/09/2025","","20103","","919","304","0","15402","420","0","-8137","721","","5062","0","4","-196226","15730"],["12/08/2025","","3139","","162","649","0","475","120","0","942","473","","761","0","0","0","820"],["12/07/2025","","542","","170","9","0","111","135","0","33","23","","125","0","0","0","77"],["12/06/2025","","19805","","1463","608","0","11232","5715","0","1832","1177","","5086","0","6","0","12035"],["12/05/2025","","40077","","2797","943","0","22994","10635","0","4077","1911","","11078","0","0","1987","13412"],["12/04/2025","","24080","","7326","320","0","6162","12060","0","1534","2010","","6598","0","11","4244","34258"],["12/03/2025","","27664","","695","94","0","3112","5265","0","1234","282","","2151","0","-1307","2475","7539"],["12/02/2025","","22932","","2541","57","46272","5335","4365","0","-9743","959","","3096","0","0","1128","14258"],["12/01/2025","","214","","38","10","58","46","30","0","21","23","","161","0","0","29","81"],["11/30/2025","","2","","38","1","6","33","15","0","11","15","","49","0","0","22","82"],["11/29/2025","","877","","457","41","58","1516","4005","0","98","36","","680","0","2","194","826"],["11/28/2025","","45791","","2389","115","3209","6194","7590","0","659","1254","","3583","0","0","3408","32315"],["11/27/2025","","46800","","821","275","7808","3036","315","0","563","400","","3325","0","1","2004","4591"],["11/26/2025","","151944","","442","112","16365","3912","2760","0","378","1099","","3722","0","801","3752","13447"],["11/25/2025","","42952","","2192","1271","6593","2321","645","0","452","790","","-43090","0","184","2482","18875"],["11/24/2025","","1903","","10","39","397","1789","0","0","292","218","","609","0","0","732","798"],["11/23/2025","","11","","12","3","1","6","0","0","8","2","","3","0","0","0","0"],["11/22/2025","","2651","","1484","39","1854","505","14865","0","104","-49155","","3359","0","2","1181","21638"],["11/21/2025","","4260","","195","73","175","-98862","465","0","187","102","","913","0","13","586","1091"],["11/20/2025","","10871","","1010","169","759","11564","2265","0","450","1290","","1968","0","18","2006","8941"],["11/19/2025","","18633","","1337","340","2919","12433","15720","0","1711","4188","","6358","0","3","4216","8182"],["11/18/2025","","33208","","1690","379","3211","18578","1515","0","1190","3505","","6359","0","3","4429","-713538"],["11/17/2025","","918","","37","7","129","170","-624895","0","6","86","","95","0","0","92","995"],["11/16/2025","","882","","35","35","83","829","30","0","87","101","","253","0","0","166","369"],["11/15/2025","","10450","","2810","775","1485","-95522","4515","0","671","4067","","5944","0","5","2990","38220"],["11/14/2025","","15446","","675","828","1937","13642","1440","0","1944","2611","","9296","0","8","3251","8346"],["11/13/2025","","26239","","1387","676","1428","5367","1740","0","826","3756","","9420","0","0","3454","22345"],["11/12/2025","","10996","","757","383","695","2776","3285","0","557","2926","","-46964","0","1","1581","16065"],["11/11/2025","","14851","","3633","379","1399","9789","585","0","2178","1663","","3987","0","237","3760","28349"],["11/10/2025","","5","","680","38","20","488","90","0","38","82","","151","0","0","58","353"],["11/09/2025","","0","","19","5","6","29","15","0","4","20","","29","0","0","10","1827"],["11/08/2025","","4083","","3644","425","777","3076","1305","0","949","5784","","2753","0","4","2175","15759"],["11/07/2025","","4671","","509","124","740","4154","1275","0","234","934","","1885","0","1","1136","13891"],["11/06/2025","","4156","","3298","275","667","7738","17385","0","348","1276","","5732","0","3","1362","18615"],["11/05/2025","","6429","","3699","179","476","3722","930","0","782","1209","","4557","0","9","2195","11761"],["11/04/2025","","3855","","1857","62","458","8286","10410","0","105","1606","","6675","0","5","1299","12920"],["11/03/2025","","48","","43","5","15","82","660","0","9","11","","36","0","-243","22","347"],["11/02/2025","","0","","400","8","-70363","84","17325","0","-9987","7","","86","0","0","20","9112"],["11/01/2025","","9583","","4069","224","526","3634","1230","0","202","355","","5459","0","2","2990","6719"],["10/31/2025","","28017","","12042","724","11611","7823","31290","0","276","4786","","10287","0","12","7097","50855"],["10/30/2025","","9416","","5031","306","622","3372","1455","0","945","1135","","-41637","0","8","2105","32675"],["10/29/2025","","0","","0","0","0","0","0","0","0","0","","0","0","0","0","0"],["10/27/2025","","14195","","1616","1598","1734","3294","3765","0","406","1426","","4608","0","2","4004","12294"],["10/26/2025","","12","","0","1","6","1","45","0","0","6","","1","0","0","1","13"],["10/25/2025","","129415","","2588","1237","9199","6124","15","0","21","1198","","9371","0","0","4994","1867"],["10/24/2025","","0","","0","0","0","0","0","0","0","0","","0","0","0","0","0"],["03/17/2026","","1324","3551","407","424","0","2624","1005","0","24","220","22","0","0","21","644","6753"],["03/16/2026","","49","359","17","5","0","36","0","0","5","3","25","-44336","0","1","14","87"],["03/15/2026","","20","687","11","45","0","122","30","0","4","13","12","0","0","1","40","54"],["03/14/2026","","4961","2894","3170","80","0","2514","8100","0","334","4308","91","0","0","1","1520","11032"],["03/13/2026","","1810","-12735","252","146","0","1023","420","0","65","284","18","0","0","20","327","2331"],["03/12/2026","","1898","8748","1243","532","0","1731","11355","0","133","868","98","0","0","46","1012","28121"],["03/11/2026","","13219","11009","837","355","0","6868","28605","0","789","16432","21","0","0","1","2051","15583"],["03/10/2026","","14410","10232","1687","2864","0","15080","3555","0","645","2491","-99894","0","0","1","3032","29667"],["03/09/2026","","112","762","119","39","0","118","90","0","-9984","280","0","0","0","0","40","311"],["03/08/2026","","249","3608","391","52","0","197","495","0","13","79","0","0","0","0","68","334"],["03/07/2026","","8532","-117683","699","3063","0","5836","5730","0","734","2696","21","0","0","1","3912","6889"],["03/06/2026","","5281","8454","411","381","0","5366","975","0","278","1249","26","0","0","10","2098","8012"],["03/05/2026","","1595","3023","1651","354","0","1472","945","0","101","364","8","0","0","0","682","2950"],["03/04/2026","","1481","3803","716","125","0","1826","5550","0","64","1135","18","0","0","1","648","7340"],["03/03/2026","","597","3425","280","23","0","696","405","0","18","97","15","0","0","-2765","232","1602"],["03/02/2026","","76","452","27","3","0","65","0","0","2","19","12","54","0","99","19","453"],["03/01/2026","","10","201","66","22","0","22","30","0","25","13","-100","64","0","204","50","47"],["02/28/2026","","1343","5316","900","69","0","1105","1650","0","50","1906","18592","1488","0","54","1718","7843"],["02/27/2026","","1531","7974","744","190","0","1770","5130","0","79","1806","46","1661","0","24","467","23278"],["02/26/2026","","4319","14130","2061","482","0","2950","6690","0","232","1014","13","3780","0","362","1586","9297"],["02/25/2026","","4779","3795","2558","117","0","7343","54060","0","116","5168","143","3237","0","34","1609","9716"],["02/24/2026","","13875","4002","2514","215","0","7000","11805","0","450","1293","31","6772","0","28","3997","24192"],["02/23/2026","","28","237","38","0","0","47","135","0","7","5","4","47","0","0","74","38"],["02/22/2026","","566","267","51","2","0","439","90","0","129","-49909","5","166","0","1","339","2811"],["02/21/2026","","6196","6143","629","106","0","-93097","12135","0","488","631","31","2119","0","1","2657","8880"],["02/20/2026","","3181","7052","1956","82","0","1779","42555","0","99","1581","15","3445","0","22","984","18321"],["02/19/2026","","740","1256","1327","20","0","1428","10170","0","131","57","4","5533","0","1","2109","7135"],["02/18/2026","","14646","9003","3798","1166","0","14746","80100","0","1253","5008","242","12110","0","592","6443","39254"],["02/17/2026","","4220","2859","1119","768","0","5347","-620590","0","708","1315","68","3637","0","534","1853","20252"],["02/16/2026","","710","54","1161","30","0","300","735","0","77","49","8","-49777","0","0","558","530"],["02/15/2026","","2733","179","36","216","0","2715","0","0","34","248","8","0","0","0","1352","964"],["02/14/2026","","1517","6710","899","40","0","1670","4650","0","96","431","25","0","0","5","729","11231"],["02/13/2026","","5982","-81256","1387","163","0","7960","61395","0","297","18587","29","0","0","110","3669","5480"],["02/12/2026","","8047","-8205","-817253","360","0","6743","3495","0","315","1117","11","0","0","5","3575","28111"],["02/11/2026","","8446","3677","0","93","0","6700","660","0","670","376","27","0","0","768","3990","10208"],["02/10/2026","","7735","21506","0","89","0","8250","3690","0","461","2353","159","0","0","20","6067","16439"],["02/09/2026","","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0"],["02/06/2026","","7132","13209","1371","287","0","7455","12465","0","0","949","11","0","0","2","2546","30568"],["02/05/2026","","3399","21691","860","165","0","5910","3735","0","0","345","106","0","0","4","1442","15273"],["02/04/2026","","1311","2736","485","129","0","1605","405","0","0","177","108","0","0","290","737","6940"],["02/03/2026","","8703","15602","4296","339","0","6678","13170","0","0","661","191","0","0","12","3739","31941"],["02/02/2026","","8426","93","69","49","0","14741","105","0","0","241","11","0","0","2","1525","6280"],["02/01/2026","","149","117","322","19","0","280","2355","0","0","31","-11518","0","0","0","107","96"],["01/31/2026","","3588","5009","1261","161","0","4478","10995","0","0","315","506","0","0","-425","1222","6808"],["01/30/2026","","8544","3606","902","145","0","8252","3060","0","0","1364","126","0","0","0","2830","17335"],["01/29/2026","","9698","10013","1157","664","0","4413","22680","0","0","5004","128","0","0","1","2156","6982"],["01/28/2026","","1505","-102023","1380","49","0","1991","12495","0","0","161","173","0","0","9","627","3691"],["01/27/2026","","583","0","438","30","0","641","225","0","0","50","0","0","0","20","255","188"],["01/26/2026","","3","","20","4","0","6","15","0","0","3","","0","0","0","4","67"],["01/25/2026","","1","","109","1","0","71","30","0","0","34","","0","0","0","42","41"],["01/24/2026","","854","","151","26","0","1077","1950","0","0","194","","0","0","8","421","2756"],["01/23/2026","","6643","","-499116","404","0","7576","6000","0","0","418","","0","0","29","2600","5145"],["01/22/2026","","2194","","548","91","0","888","1200","0","0","-47280","","0","0","22","838","-740993"],["01/21/2026","","17816","","2887","1229","0","-90259","21120","0","929","4669","","16097","0","17","4588","67307"],["01/20/2026","","14762","","4829","449","0","12899","35775","0","1293","8995","","13126","0","3","6192","79622"],["01/19/2026","","2","","2328","2","0","37","13035","0","12","251","","211","0","0","67","20367"],["01/18/2026","","2691","","121","37","0","256","135","0","1239","773","","4054","0","32","829","467"],["01/17/2026","","15979","","1610","1699","0","-86036","-623005","0","2249","1834","","15485","0","11","6031","23334"],["01/16/2026","","2693","","4644","128","0","5293","1935","0","169","199","","-48973","0","98","602","3338"],["01/15/2026","","2009","","2065","23","0","6599","35820","0","777","9089","","0","0","20","1560","40778"],["01/14/2026","","9397","","1743","11","0","7362","25305","0","1429","472","","0","0","32","3861","13301"],["01/13/2026","","19809","","2292","25","0","27704","8160","0","922","711","","0","0","19","5572","11813"],["01/12/2026","","509","","492","10","0","558","120","0","50","33","","0","0","0","140","801"],["01/11/2026","","2489","","692","8","0","3094","2640","0","121","2804","","0","0","6","654","16691"],["01/10/2026","","6893","","3480","81","0","2173","4470","0","777","3295","","0","0","55","3078","53627"],["01/09/2026","","18356","","6635","284","0","17668","42300","0","-9967","2326","","0","0","3","13136","66465"],["01/08/2026","","8738","","3676","282","0","2742","39555","0","0","10611","","0","0","37","2159","42157"],["01/07/2026","","1118","","822","97","0","1106","6765","0","0","299","","0","0","5","726","2383"],["01/06/2026","","2431","","1163","184","0","1971","555","0","0","289","","0","0","4","1072","3165"],["01/05/2026","","0","","193","15","0","76","75","0","0","5","","0","0","1","132","65"],["01/04/2026","","187","","98","9","0","289","45","0","0","18","","0","0","0","152","118"],["01/03/2026","","4713","","3655","306","0","4296","1140","0","0","709","","0","0","1","1560","3438"],["01/02/2026","","115","","146","32","0","199","285","0","0","21","","0","0","0","64","591"],["01/01/2026","","1025","","379","130","0","1311","1050","0","0","835","","0","0","0","89","7236"],["","0","","","","","","","","","","","","","","","",""],["","0","","","","","","","","","","","","","","","",""]];
+    const CREDITS_LEFT_DATA = [["MIN of credits","vendor","","","","","","","","","","","","","","","",""],["date","","Buffalo","Capsicum","Contact Out","Datagma","Dropcontact","Findy","Forager","Hunter","Icy Peas","Lead Magic","PredictLeads","Prospeo","Rocket Reach","Signal Hire","Surfe","Wiza"],["12/31/2025","","961964.75","","375541","69977","0","99171","1452225","75","0","87830.15","","0","0","4998","156036","524040"],["12/30/2025","","967870.25","","375832","70125","0","101920","1452630","150722","0","88101.15","","0","0","4864","157324","531992"],["12/29/2025","","91.25","","378596","70527","0","111636","1499055","150722","0","97529.15","","0","0","4874","159860","574508"],["12/28/2025","","162.75","","378749","70583","0","111884","1499145","150722","0","97579.15","","0","0","4874","160472","575261"],["12/27/2025","","894.25","","378916","70615","0","113798","1499205","150722","0","97622.15","","0","0","4874","161920","575635"],["12/26/2025","","3240.5","","383453","70676","0","115385","1515285","150722","0","98350.15","","0","0","4885","163642","587489"],["12/25/2025","","4744.25","","383614","70839","0","115600","1515300","150722","0","98413.15","","0","0","4885","164718","587762"],["12/24/2025","","11792.5","","383980","70955","0","118551","1518435","150722","0","99812.15","","0","0","4891","165876","591018"],["12/23/2025","","28268","","393466","71520","0","131045","1621620","150722","0","106304.15","","23321","0","4892","174743","649969"],["12/22/2025","","0","","394916","71642","0","132516","1638345","150722","0","108608.15","","27858","0","4926","175629","663143"],["12/21/2025","","65333.5","","395098","72483","0","132608","1638405","150722","0","58951.15","","30495","0","4928","177484","664185"],["12/20/2025","","65333.5","","395274","72712","0","46317","1638510","150722","5798","59104.15","","35177","0","4928","183969","666057"],["12/19/2025","","70428.25","","397726","72916","0","49740","1642500","150722","6180","59785.15","","38096","0","4942","185910","679563"],["12/18/2025","","83317.75","","398197","73218","0","51995","1642785","150722","6615","60178.15","","44160","0","4949","187152","696111"],["12/17/2025","","84442","","398600","73283","0","52598","1642860","150722","6880","60268.15","","45319","0","4962","187354","697036"],["12/16/2025","","87408.25","","399173","73310","0","53564","1023905","150722","7236","60756.15","","46290","0","4963","187954","699331"],["12/15/2025","","107269.75","","401176","73421","0","61249","1028345","150722","7916","63211.15","","0","0","4965","189966","704081"],["12/14/2025","","107269.75","","401318","73430","0","61295","1028420","150722","7990","63213.15","","0","0","4965","190039","704163"],["12/13/2025","","107329.75","","401432","73467","0","61369","1028540","150722","8022","63253.15","","0","0","4965","190151","704296"],["12/12/2025","","108822.25","","401770","73507","0","62298","1029035","150722","8124","63344.15","","0","0","4967","190653","708908"],["12/11/2025","","114837.75","","403499","73578","0","63600","1033565","150722","8516","64582.15","","0","0","4975","191426","723513"],["12/10/2025","","133138.5","","407323","73724","0","67385","1046315","150722","9294","66030.15","","0","0","4977","193763","757058"],["12/09/2025","","156543.5","","408751","73841","0","70709","1046930","150722","9918","66271.15","","0","0","4979","196226","764497"],["12/08/2025","","176646","","409670","74145","0","86111","1047350","150722","1781","66992.15","","5062","0","4983","0","780227"],["12/07/2025","","179784.75","","409832","74794","0","86586","1047470","150722","2723","67465.15","","5823","0","4983","0","781047"],["12/06/2025","","180326.75","","410002","74803","0","86697","1047605","150722","2756","67488.15","","5948","0","4983","0","781124"],["12/05/2025","","200132","","411465","75411","0","97929","1053320","150722","4588","68665.15","","11034","0","4989","0","793159"],["12/04/2025","","240209.25","","414262","76354","0","120923","1063955","150722","8665","70576.15","","22112","0","4989","1987","806571"],["12/03/2025","","264289.5","","421588","76674","0","127085","1076015","150722","10199","72586.15","","28710","0","5000","6231","840829"],["12/02/2025","","291953.75","","422283","76768","0","130197","1081280","150722","11433","72868.15","","30861","0","3693","8706","848368"],["12/01/2025","","314885.75","","424824","76825","46272","135532","1085645","150722","1690","73827.15","","33957","0","3693","9834","862626"],["11/30/2025","","315100","","424862","76835","46330","135578","1085675","150722","1711","73850.15","","34118","0","3693","9863","862707"],["11/29/2025","","315101.5","","424900","76836","46336","135611","1085690","150722","1722","73865.15","","34167","0","3693","9885","862789"],["11/28/2025","","315978","","425357","76877","46394","137127","1089695","150722","1820","73901.15","","34847","0","3695","10079","863615"],["11/27/2025","","361768.75","","427746","76992","49603","143321","1097285","150722","2479","75155.15","","38430","0","3695","13487","895930"],["11/26/2025","","408569","","428567","77267","57411","146357","1097600","150722","3042","75555.15","","41755","0","3696","15491","900521"],["11/25/2025","","560512.75","","429009","77379","73776","150269","1100360","150722","3420","76654.15","","45477","0","4497","19243","913968"],["11/24/2025","","603465","","431201","78650","80369","152590","1101005","150722","3872","77444.15","","2387","0","4681","21725","932843"],["11/23/2025","","605367.5","","431211","78689","80766","154379","1101005","150722","4164","77662.15","","2996","0","4681","22457","933641"],["11/22/2025","","605378","","431223","78692","80767","154385","1101005","150722","4172","77664.15","","2999","0","4681","22457","933641"],["11/21/2025","","608028.5","","432707","78731","82621","154890","1115870","150722","4276","28509.15","","6358","0","4683","23638","955279"],["11/20/2025","","612288.75","","432902","78804","82796","56028","1116335","150722","4463","28611.15","","7271","0","4696","24224","956370"],["11/19/2025","","623159.75","","433912","78973","83555","67592","1118600","150722","4913","29901.15","","9239","0","4714","26230","965311"],["11/18/2025","","641793","","435249","79313","86474","80025","1134320","150722","6624","34089.15","","15597","0","4717","30446","973493"],["11/17/2025","","675000.5","","436939","79692","89685","98603","1135835","150722","7814","37594.15","","21956","0","4720","34875","259955"],["11/16/2025","","675918.5","","436976","79699","89814","98773","510940","150722","7820","37680.15","","22051","0","4720","34967","260950"],["11/15/2025","","676800","","437011","79734","89897","99602","510970","150722","7907","37781.15","","22304","0","4720","35133","261319"],["11/14/2025","","687249.5","","439821","80509","91382","4080","515485","150722","8578","41848.15","","28248","0","4725","38123","299539"],["11/13/2025","","702695.75","","440496","81337","93319","17722","516925","150722","10522","44459.15","","37544","0","4733","41374","307885"],["11/12/2025","","728934.25","","441883","82013","94747","23089","518665","150722","11348","48215.15","","46964","0","4733","44828","330230"],["11/11/2025","","739930.5","","442640","82396","95442","25865","521950","150722","11905","51141.15","","0","0","4734","46409","346295"],["11/10/2025","","754781.25","","446273","82775","96841","35654","522535","150722","14083","52804.15","","3987","0","4971","50169","374644"],["11/09/2025","","754786","","446953","82813","96861","36142","522625","150722","14121","52886.15","","4138","0","4971","50227","374997"],["11/08/2025","","754786.25","","446972","82818","96867","36171","522640","150722","14125","52906.15","","4167","0","4971","50237","376824"],["11/07/2025","","758869.5","","450616","83243","97644","39247","523945","150722","15074","58690.15","","6920","0","4975","52412","392583"],["11/06/2025","","763540.25","","451125","83367","98384","43401","525220","150722","15308","59624.15","","8805","0","4976","53548","406474"],["11/05/2025","","767696.5","","454423","83642","99051","51139","542605","150722","15656","60900.15","","14537","0","4979","54910","425089"],["11/04/2025","","774125.5","","458122","83821","99527","54861","543535","150722","16438","62109.15","","19094","0","4988","57105","436850"],["11/03/2025","","777980.75","","459979","83883","99985","63147","553945","150722","16543","63715.15","","25769","0","4993","58404","449770"],["11/02/2025","","778028.5","","460022","83888","100000","63229","554605","150722","16552","63726.15","","25805","0","4750","58426","450117"],["11/01/2025","","778028.5","","460422","83896","29637","63313","571930","150722","6565","63733.15","","25891","0","4750","58446","459229"],["10/31/2025","","787611.25","","464491","84120","30163","66947","573160","150722","6767","64088.15","","31350","0","4752","61436","465948"],["10/30/2025","","815627.75","","476533","84844","41774","74770","604450","150722","7043","68874.15","","41637","0","4764","68533","516803"],["10/29/2025","","825044","","481564","85150","42396","78142","605905","150722","7988","70009.15","","0","0","4772","70638","549478"],["10/27/2025","","842146.25","","482455","86084","42965","84011","609970","150722","8349","71418.15","","809","0","4789","74952","556321"],["10/26/2025","","856341.25","","484071","87682","44699","87305","613735","150722","8755","72844.15","","5417","0","4791","78956","568615"],["10/25/2025","","856353.5","","484071","87683","44705","87306","613780","150722","8755","72850.15","","5418","0","4791","78957","568628"],["10/24/2025","","985768.25","","486659","88920","53904","93430","613795","150722","8776","74048.15","","14789","0","4791","83951","570495"],["03/17/2026","","603520.25","89735.5","784091","49210","0","58662","1967675","75","11020.00011","40284.15","99607","50000","0","4448","17578","292624"],["03/16/2026","","604843.75","93286","784498","49634","0","61286","1968680","75","11044.00011","40504.15","99629","50000","0","4469","18222","299377"],["03/15/2026","","604893","93644.5","784515","49639","0","61322","1968680","75","11049.00011","40507.15","99654","5664","0","4470","18236","299464"],["03/14/2026","","604913.25","94331.5","784526","49684","0","61444","1968710","75","11053.00011","40520.15","99666","5664","0","4471","18276","299518"],["03/13/2026","","609874.25","97225","787696","49764","0","63958","1976810","75","11387.00011","44828.15","99757","5664","0","4472","19796","310550"],["03/12/2026","","611683.75","84490","787948","49910","0","64981","1977230","75","11452.00011","45112.15","99775","5664","0","4492","20123","312881"],["03/11/2026","","613582","93238","789191","50442","0","66712","1988585","75","11585.00011","45980.15","99873","5664","0","4538","21135","341002"],["03/10/2026","","626801.25","104246.5","790028","50797","0","73580","2017190","75","12374.00011","62412.15","99894","5664","0","4539","23186","356585"],["03/09/2026","","641210.75","114478","791715","53661","0","88660","2020745","75","13019.00011","64903.15","0","5664","0","4540","26218","386252"],["03/08/2026","","641322.75","115240","791834","53700","0","88778","2020835","75","3035.0001","65183.15","0","5664","0","4540","26258","386563"],["03/07/2026","","641571.5","118847.5","792225","53752","0","88975","2021330","75","3048.0001","65262.15","0","5664","0","4540","26326","386897"],["03/06/2026","","650103.5","1165","792924","56815","0","94811","2027060","75","3782.0001","67958.15","21","5664","0","4541","30238","393786"],["03/05/2026","","655384.75","9619","793335","57196","0","100177","2028035","75","4060.0001","69207.15","47","5664","0","4551","32336","401798"],["03/04/2026","","656979.75","12641.5","794986","57550","0","101649","2028980","75","4161.0001","69571.15","55","5664","0","4551","33018","404748"],["03/03/2026","","658460.5","16444","795702","57675","0","103475","2034530","75","4225.0001","70706.15","73","5664","0","4552","33666","412088"],["03/02/2026","","659057.5","19868.5","795982","57698","0","104171","2034935","75","4243.0001","70803.15","88","5664","0","1787","33898","413690"],["03/01/2026","","659133","20320","796009","57701","0","104236","2034935","75","4245.0001","70822.15","100","5718","0","1886","33917","414143"],["02/28/2026","","659142.75","20521","796075","57723","0","104258","2034965","75","4270.0001","70835.15","0","5782","0","2090","33967","414190"],["02/27/2026","","660486","25837","796975","57792","0","105363","2036615","75","4320.0001","72741.15","18592","7270","0","2144","35685","422033"],["02/26/2026","","662016.75","33811","797719","57982","0","107133","2041745","75","4399.0001","74547.15","18638","8931","0","2168","36152","445311"],["02/25/2026","","666335.5","47941","799780","58464","0","110083","2048435","75","4631.0001","75561.15","18651","12711","0","2530","37738","454608"],["02/24/2026","","671114.25","51736","802338","58581","0","117426","2102495","75","4747.0001","80729.15","18794","15948","0","2564","39347","464324"],["02/23/2026","","684989.5","55738","804852","58796","0","124426","2114300","75","5197.0001","82022.15","18825","22720","0","2592","43344","488516"],["02/22/2026","","685017.25","55975","804890","58796","0","124473","2114435","75","5204.0001","82027.15","18829","22767","0","2592","43418","488554"],["02/21/2026","","685583.25","56242","804941","58798","0","124912","2114525","75","5333.0001","32118.15","18834","22933","0","2593","43757","491365"],["02/20/2026","","691779.5","62384.5","805570","58904","0","31815","2126660","75","5821.0001","32749.15","18865","25052","0","2594","46414","500245"],["02/19/2026","","694960.25","69436","807526","58986","0","33594","2169215","75","5920.0001","34330.15","18880","28497","0","2616","47398","518566"],["02/18/2026","","695700","70691.5","808853","59006","0","35022","2179385","75","6051.0001","34387.15","18884","34030","0","2617","49507","525701"],["02/17/2026","","710345.75","79694.5","812651","60172","0","49768","2259485","75","7304","39395.15","19126","46140","0","3209","55950","564955"],["02/16/2026","","714565.25","82553.5","813770","60940","0","55115","1638895","75","8012","40710.15","19194","49777","0","3743","57803","585207"],["02/15/2026","","715274.75","82607.5","814931","60970","0","55415","1639630","75","8089","40759.15","19202","0","0","3743","58361","585737"],["02/14/2026","","718008","82786","814967","61186","0","58130","1639630","75","8123","41007.15","19210","0","0","3743","59713","586701"],["02/13/2026","","719525","89495.5","815866","61226","0","59800","1644280","75","8219","41438.15","19235","0","0","3748","60442","597932"],["02/12/2026","","725507","8240","817253","61389","0","67760","1705675","75","8516","60025.15","19264","0","0","3858","64111","603412"],["02/11/2026","","733553.75","35.5","0","61749","0","74503","1709170","75","8831","61142.15","19275","0","0","3863","67686","631523"],["02/10/2026","","742000","3712","0","61842","0","81203","1709830","75","9501","61518.15","19302","0","0","4631","71676","641731"],["02/09/2026","","749734.75","25217.5","0","61931","0","89453","1713520","75","9962","63871.15","19461","0","0","4651","77743","658170"],["02/06/2026","","767507","29944","817338","62373","0","113771","1744060","75","0","76925.15","19573","0","0","4680","82681","673858"],["02/05/2026","","774638.5","43153","818709","62660","0","121226","1756525","75","0","77874.15","19584","0","0","4682","85227","704426"],["02/04/2026","","778037.75","64844","819569","62825","0","127136","1760260","75","0","78219.15","19690","0","0","4686","86669","719699"],["02/03/2026","","779348.25","67580","820054","62954","0","128741","1760665","75","0","78396.15","19798","0","0","4976","87406","726639"],["02/02/2026","","788051","83181.5","824350","63293","0","135419","1773835","75","0","79057.15","19989","0","0","4988","91145","758580"],["02/01/2026","","796477","83274.5","824419","63342","0","150160","1773940","75","0","79298.15","20000","0","0","4990","92670","764860"],["01/31/2026","","796625.5","83391.5","824741","63361","0","150440","1776295","75","0","79329.15","8482","0","0","4990","92777","764956"],["01/30/2026","","800213","88400","826002","63522","0","154918","1787290","75","0","79644.15","8988","0","0","4565","93999","771764"],["01/29/2026","","808756.5","92006","826904","63667","0","163170","1790350","75","0","81008.15","9114","0","0","4565","96829","789099"],["01/28/2026","","818454.25","102018.5","828061","64331","0","167583","1813030","75","0","86012.15","9242","0","0","4566","98985","796081"],["01/27/2026","","819959.25","-4.5","829441","64380","0","169574","1825525","75","0","86173.15","9415","0","0","4575","99612","799772"],["01/26/2026","","820541.75","","829879","64410","0","170215","1825750","75","0","86223.15","","0","0","4595","99867","799960"],["01/25/2026","","820544.5","","829899","64414","0","170221","1825765","75","0","86226.15","","0","0","4595","99871","800027"],["01/24/2026","","820545.75","","830008","64415","0","170292","1825795","75","0","86260.15","","0","0","4595","99913","800068"],["01/23/2026","","821399.5","","830159","64441","0","171369","1827745","75","0","86454.15","","0","0","4603","100334","802824"],["01/22/2026","","828042","","331043","64845","0","178945","1833745","75","0","86872.15","","0","0","4632","102934","807969"],["01/21/2026","","830235.75","","331591","64936","0","179833","1834945","75","0","39592.15","","0","0","4654","103772","66976"],["01/20/2026","","848051.75","","334478","66165","0","89574","1856065","75","929","44261.15","","16097","0","4671","108360","134283"],["01/19/2026","","862813.25","","339307","66614","0","102473","1891840","75","2222","53256.15","","29223","0","4674","114552","213905"],["01/18/2026","","862815","","341635","66616","0","102510","1904875","75","2234","53507.15","","29434","0","4674","114619","234272"],["01/17/2026","","865506","","341756","66653","0","102766","1905010","75","3473","54280.15","","33488","0","4706","115448","234739"],["01/16/2026","","881484.5","","343366","68352","0","16730","1282005","75","5722","56114.15","","48973","0","4717","121479","258073"],["01/15/2026","","884177.75","","348010","68480","0","22023","1283940","75","5891","56313.15","","0","0","4815","122081","261411"],["01/14/2026","","886186.5","","350075","68503","0","28622","1319760","75","6668","65402.15","","0","0","4835","123641","302189"],["01/13/2026","","895583.75","","351818","68514","0","35984","1345065","75","8097","65874.15","","0","0","4867","127502","315490"],["01/12/2026","","915392.75","","354110","68539","0","63688","1353225","75","9019","66585.15","","0","0","4886","133074","327303"],["01/11/2026","","915901.25","","354602","68549","0","64246","1353345","75","9069","66618.15","","0","0","4886","133214","328104"],["01/10/2026","","918390.5","","355294","68557","0","67340","1355985","75","9190","69422.15","","0","0","4892","133868","344795"],["01/09/2026","","925283","","358774","68638","0","69513","1360455","75","9967","72717.15","","0","0","4947","136946","398422"],["01/08/2026","","943638.5","","365409","68922","0","87181","1402755","75","0","75043.15","","0","0","4950","150082","464887"],["01/07/2026","","952376.25","","369085","69204","0","89923","1442310","75","0","85654.15","","0","0","4987","152241","507044"],["01/06/2026","","953494","","369907","69301","0","91029","1449075","75","0","85953.15","","0","0","4992","152967","509427"],["01/05/2026","","955925.25","","371070","69485","0","93000","1449630","75","0","86242.15","","0","0","4996","154039","512592"],["01/04/2026","","955925.25","","371263","69500","0","93076","1449705","75","0","86247.15","","0","0","4997","154171","512657"],["01/03/2026","","956112.5","","371361","69509","0","93365","1449750","75","0","86265.15","","0","0","4997","154323","512775"],["01/02/2026","","960825.25","","375016","69815","0","97661","1450890","75","0","86974.15","","0","0","4998","155883","516213"],["01/01/2026","","960940","","375162","69847","0","97860","1451175","75","0","86995.15","","0","0","4998","155947","516804"],["","0","","","","","","","","","","","","","","","",""],["","0","","","","","","","","","","","","","","","",""]];
+    const ABNORMALITY_DATA = [["","Last 14 days Consumption AVg.","Standard Deviation (last 14 days)","Last Consumption","Z-Score","Normal/Possibly abnormal/Robust anomaly"],["Buffalo","4045","5361","1324","-0.507717537","Normal"],["Contact Out","721","619","407","-0.5074504342","Normal"],["Datagma","482","856","424","-0.06822783541","Normal"],["Dropcontact","0","0","0","",""],["Findy","3422","4671","2624","-0.1707662796","Normal"],["Forager","5190","8966","1005","-0.4667790233","Normal"],["Hunter","0","0","0","",""],["Icy Peas","-789","3242","24","0.2506230166","Normal"],["Lead Magic","2320","5014","220","-0.4188698626","Normal"],["Prospeo","-4434","14020","0","0.316227766","Normal"],["Rocket Reach","0","0","0","",""],["Signal Hire","-269","877","21","0.3299891484","Normal"],["Surfe","1014","1033","644","-0.3578804298","Normal"],["Wiza","9600","11190","6753","-0.2544588627","Normal"],["Capsicum","3708","6949","3551","-0.02262165844","Normal"],["PredictLeads","-9967","31597","22","0.3161186417","Normal"]];
+
+    const state = {
+      consumption: [],
+      filteredConsumption: [],
+      creditsLeft: [],
+      abnormality: [],
+      vendors: [],
+      selectedVendors: [],
+    };
+
+    const elements = {
+      usageDate: document.querySelector("#usageDate"),
+      dateFilterMode: document.querySelector("#dateFilterMode"),
+      singleDateGroup: document.querySelector("#singleDateGroup"),
+      rangeDateGroup: document.querySelector("#rangeDateGroup"),
+      rangeStartDate: document.querySelector("#rangeStartDate"),
+      rangeEndDate: document.querySelector("#rangeEndDate"),
+      resetFilters: document.querySelector("#resetFilters"),
+      vendorFilters: document.querySelector("#vendorFilters"),
+      toggleAllVendors: document.querySelector("#toggleAllVendors"),
+      totalConsumed: document.querySelector("#totalConsumed"),
+      avgConsumed: document.querySelector("#avgConsumed"),
+      peakConsumed: document.querySelector("#peakConsumed"),
+      peakConsumedDate: document.querySelector("#peakConsumedDate"),
+      consumptionChart: document.querySelector("#consumptionChart"),
+      chartTooltip: document.querySelector("#chartTooltip"),
+      consumptionNote: document.querySelector("#consumptionNote"),
+      creditsDateSelect: document.querySelector("#creditsDateSelect"),
+      statusList: document.querySelector("#statusList"),
+      statusSummary: document.querySelector("#statusSummary"),
+      heroLatestConsumption: document.querySelector("#heroLatestConsumption"),
+      heroLatestConsumptionDate: document.querySelector("#heroLatestConsumptionDate"),
+      heroCreditsLeft: document.querySelector("#heroCreditsLeft"),
+      heroCreditsLeftDate: document.querySelector("#heroCreditsLeftDate"),
+      heroFlaggedCount: document.querySelector("#heroFlaggedCount"),
+      heroFlaggedSummary: document.querySelector("#heroFlaggedSummary"),
+      heroAlert: document.querySelector("#heroAlert"),
+      heroAlertList: document.querySelector("#heroAlertList"),
+      emailWaterfall: document.querySelector("#emailWaterfall"),
+      phoneWaterfall: document.querySelector("#phoneWaterfall"),
+      partnerChargesTable: document.querySelector("#partnerChargesTable"),
+      metabaseEmbedState: document.querySelector("#metabaseEmbedState"),
+      metabaseEmbedFrame: document.querySelector("#metabaseEmbedFrame"),
+    };
+
+    const dayFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+    const shortDayFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+
+    async function fetchCsvByGid(gid) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${encodeURIComponent(gid)}`;
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error(`Failed to load gid ${gid}: ${response.status}`);
+      }
+
+      return parseCsv(await response.text());
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i += 1) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === "\"") {
+          if (inQuotes && next === "\"") {
+            cell += "\"";
+            i += 1;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === "," && !inQuotes) {
+          row.push(cell);
+          cell = "";
+        } else if ((char === "\n" || char === "\r") && !inQuotes) {
+          if (char === "\r" && next === "\n") {
+            i += 1;
+          }
+          row.push(cell);
+          if (row.some((entry) => entry !== "")) {
+            rows.push(row);
+          }
+          row = [];
+          cell = "";
+        } else {
+          cell += char;
+        }
+      }
+
+      if (cell !== "" || row.length) {
+        row.push(cell);
+        if (row.some((entry) => entry !== "")) {
+          rows.push(row);
+        }
+      }
+
+      return rows;
+    }
+
+    function parseDate(value) {
+      if (value == null || value === "") {
+        return null;
+      }
+
+      if (value instanceof Date) {
+        return isNaN(value.getTime()) ? null : value;
+      }
+
+      if (typeof value === "string") {
+        const gvizMatch = value.match(/Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+),(\d+))?\)/);
+        if (gvizMatch) {
+          const [, year, month, day, hours = "0", minutes = "0", seconds = "0"] = gvizMatch;
+          return new Date(Number(year), Number(month), Number(day), Number(hours), Number(minutes), Number(seconds));
+        }
+
+        const slashMatch = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (slashMatch) {
+          const [, month, day, year] = slashMatch;
+          return new Date(Number(year), Number(month) - 1, Number(day));
+        }
+      }
+
+      const parsed = new Date(value);
+      return isNaN(parsed.getTime()) ? null : parsed;
+    }
+
+    function toIsoDay(date) {
+      return [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0"),
+      ].join("-");
+    }
+
+    function formatNumber(value) {
+      if (value == null || Number.isNaN(value)) {
+        return "-";
+      }
+
+      const rounded = Math.abs(value) >= 1000 ? Math.round(value) : Number(value.toFixed(2));
+      return new Intl.NumberFormat("en-US").format(rounded);
+    }
+
+    function parseNumber(value) {
+      if (typeof value === "number") {
+        return value;
+      }
+
+      if (typeof value === "string") {
+        const cleaned = value.replace(/[^0-9.-]/g, "");
+        return cleaned ? Number(cleaned) : NaN;
+      }
+
+      return NaN;
+    }
+
+    function findPivotHeaderRow(rawRows) {
+      return rawRows.findIndex((row) => String(row[0] || "").trim().toLowerCase() === "date");
+    }
+
+    function findAbnormalityHeaderRow(rawRows) {
+      return rawRows.findIndex((row) => row.some((cell) => {
+        const normalized = String(cell || "").trim().toLowerCase();
+        return normalized === "z-score" || normalized.includes("robust anomaly");
+      }));
+    }
+
+    function buildPivotRows(rawRows) {
+      if (rawRows.length < 3) {
+        return [];
+      }
+
+      const headerRowIndex = findPivotHeaderRow(rawRows);
+      if (headerRowIndex === -1 || headerRowIndex === rawRows.length - 1) {
+        return [];
+      }
+
+      const vendors = rawRows[headerRowIndex].slice(2).map((value) => value.trim());
+      return rawRows.slice(headerRowIndex + 1)
+        .map((rawRow) => {
+          const date = parseDate(rawRow[0]);
+          if (!date) {
+            return null;
+          }
+
+          const vendorRows = vendors
+            .map((vendor, index) => ({
+              vendor,
+              value: parseNumber(rawRow[index + 2]),
+            }))
+            .filter((entry) => entry.vendor && !Number.isNaN(entry.value));
+
+          return {
+            date,
+            usageDate: new Date(date.getFullYear(), date.getMonth(), date.getDate() - 1),
+            iso: toIsoDay(date),
+            usageIso: toIsoDay(new Date(date.getFullYear(), date.getMonth(), date.getDate() - 1)),
+            vendors: vendorRows,
+            total: vendorRows.reduce((sum, entry) => sum + entry.value, 0),
+          };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.date - b.date);
+    }
+
+    function buildAbnormalityRows(rawRows) {
+      if (rawRows.length < 2) {
+        return [];
+      }
+
+      const headerRowIndex = findAbnormalityHeaderRow(rawRows);
+      if (headerRowIndex === -1 || headerRowIndex === rawRows.length - 1) {
+        return [];
+      }
+
+      const headers = rawRows[headerRowIndex];
+      return rawRows.slice(headerRowIndex + 1).map((rawRow) => {
+        const row = Object.fromEntries(headers.map((header, index) => [header, rawRow[index] ?? ""]));
+        return {
+          vendor: row[""] || "Unknown",
+          average14d: parseNumber(row["Last 14 days Consumption AVg."]),
+          standardDeviation: parseNumber(row["Standard Deviation (last 14 days)"]),
+          lastConsumption: parseNumber(row["Last Consumption"]),
+          zScore: parseNumber(row["Z-Score"]),
+          status: row["Normal/Possibly abnormal/Robust anomaly"] || "Unknown",
+        };
+      });
+    }
+
+    function initFilters() {
+      if (!state.consumption.length) {
+        return;
+      }
+
+      const usageDates = state.consumption.map((row) => row.usageIso);
+      const first = usageDates[0];
+      const last = usageDates[usageDates.length - 1];
+      elements.usageDate.min = first;
+      elements.usageDate.max = last;
+      elements.usageDate.value = last;
+      elements.rangeStartDate.min = first;
+      elements.rangeStartDate.max = last;
+      elements.rangeEndDate.min = first;
+      elements.rangeEndDate.max = last;
+      elements.rangeStartDate.value = first;
+      elements.rangeEndDate.value = last;
+      elements.dateFilterMode.value = "7";
+      state.vendors = Array.from(new Set(state.consumption.flatMap((row) => row.vendors.map((vendor) => vendor.vendor)))).sort();
+      state.selectedVendors = [...state.vendors];
+      renderVendorFilters();
+      updateDateFilterVisibility();
+    }
+
+    function updateDateFilterVisibility() {
+      const mode = elements.dateFilterMode.value;
+      elements.singleDateGroup.classList.toggle("hidden", mode !== "single");
+      elements.rangeDateGroup.classList.toggle("hidden", mode !== "range");
+    }
+
+    function renderVendorFilters() {
+      elements.vendorFilters.innerHTML = state.vendors.map((vendor) => `
+        <label class="checkbox-chip">
+          <input type="checkbox" value="${vendor}" checked>
+          <span>${vendor}</span>
+        </label>
+      `).join("");
+
+      elements.vendorFilters.querySelectorAll("input").forEach((input) => {
+        input.addEventListener("change", () => {
+          state.selectedVendors = Array.from(elements.vendorFilters.querySelectorAll("input:checked")).map((node) => node.value);
+          updateToggleAllButton();
+          applyDateFilters();
+        });
+      });
+      updateToggleAllButton();
+    }
+
+    function setAllVendorFilters(checked) {
+      elements.vendorFilters.querySelectorAll("input").forEach((input) => {
+        input.checked = checked;
+      });
+      state.selectedVendors = checked ? [...state.vendors] : [];
+      updateToggleAllButton();
+      applyDateFilters();
+    }
+
+    function updateToggleAllButton() {
+      const allSelected = state.selectedVendors.length === state.vendors.length && state.vendors.length > 0;
+      elements.toggleAllVendors.textContent = allSelected ? "Deselect All" : "Select All";
+    }
+
+    function applyDateFilters() {
+      if (!state.consumption.length) {
+        state.filteredConsumption = [];
+        return;
+      }
+
+      const allRows = state.consumption.map((row) => ({
+        ...row,
+        vendors: row.vendors.filter((vendor) => state.selectedVendors.includes(vendor.vendor)),
+      })).map((row) => ({
+        ...row,
+        total: row.vendors.reduce((sum, vendor) => sum + vendor.value, 0),
+      }));
+
+      const mode = elements.dateFilterMode.value;
+      if (mode === "single") {
+        const selectedUsageDate = elements.usageDate.value || state.consumption[state.consumption.length - 1].usageIso;
+        state.filteredConsumption = allRows.filter((item) => item.usageIso === selectedUsageDate && item.total !== 0);
+      } else if (mode === "range") {
+        const start = elements.rangeStartDate.value || state.consumption[0].usageIso;
+        const end = elements.rangeEndDate.value || state.consumption[state.consumption.length - 1].usageIso;
+        state.filteredConsumption = allRows.filter((item) => item.usageIso >= start && item.usageIso <= end && item.total !== 0);
+      } else if (mode === "all") {
+        state.filteredConsumption = allRows.filter((item) => item.total !== 0);
+      } else {
+        const days = Number(mode);
+        const selectedUsageDate = parseDate(elements.usageDate.value) || state.consumption[state.consumption.length - 1].usageDate;
+        const maxUsage = new Date(selectedUsageDate);
+        const minUsage = new Date(selectedUsageDate);
+        minUsage.setDate(minUsage.getDate() - (days - 1));
+        state.filteredConsumption = allRows.filter((item) => item.usageIso >= toIsoDay(minUsage) && item.usageIso <= toIsoDay(maxUsage) && item.total !== 0);
+      }
+      renderConsumption();
+    }
+
+    function renderConsumption() {
+      const rows = state.filteredConsumption;
+
+      if (!rows.length) {
+        elements.totalConsumed.textContent = "-";
+        elements.avgConsumed.textContent = "-";
+        elements.peakConsumed.textContent = "-";
+        elements.peakConsumedDate.textContent = "No days match the current filter";
+        elements.consumptionChart.innerHTML = `<div class="empty">No consumption rows matched the selected date range.</div>`;
+        elements.consumptionNote.textContent = "Try widening the date range or selecting partners.";
+        return;
+      }
+
+      const total = rows.reduce((sum, row) => sum + row.total, 0);
+      const avg = total / rows.length;
+      const peak = rows.reduce((best, row) => row.total > best.total ? row : best, rows[0]);
+      const selectedCount = state.selectedVendors.length;
+
+      elements.totalConsumed.textContent = formatNumber(total);
+      elements.avgConsumed.textContent = formatNumber(avg);
+      elements.peakConsumed.textContent = formatNumber(peak.total);
+      elements.peakConsumedDate.textContent = dayFormat.format(peak.usageDate);
+      elements.consumptionChart.innerHTML = selectedCount > 1
+        ? buildMultiPartnerCharts(rows)
+        : buildLineChart(rows);
+      attachChartTooltip();
+      elements.consumptionNote.textContent = `${rows.length} usage day${rows.length === 1 ? "" : "s"} shown from ${dayFormat.format(rows[0].usageDate)} to ${dayFormat.format(rows[rows.length - 1].usageDate)}.`;
+
+      const latest = state.consumption[state.consumption.length - 1];
+      elements.heroLatestConsumption.textContent = formatNumber(latest.total);
+      elements.heroLatestConsumptionDate.textContent = `Usage day: ${dayFormat.format(latest.usageDate)}`;
+    }
+
+    function buildMultiPartnerCharts(rows) {
+      const vendors = state.selectedVendors.filter((vendor) => rows.some((row) => row.vendors.some((entry) => entry.vendor === vendor)));
+      const columns = Math.min(Math.max(vendors.length, 1), 3);
+      return `<div class="chart-grid" style="grid-template-columns: repeat(${columns}, minmax(0, 1fr));">${vendors.map((vendor) => `
+        <div class="mini-chart-card">
+          <h3>${vendor}</h3>
+          ${(() => {
+            const vendorRows = rows.map((row) => {
+              const vendorEntry = row.vendors.find((entry) => entry.vendor === vendor);
+              return {
+                ...row,
+                total: vendorEntry ? vendorEntry.value : 0,
+              };
+            });
+            return `${buildLineChart(vendorRows, { width: 420, height: 220, minWidth: false })}
+              ${buildMiniChartStats(vendorRows)}`;
+          })()}
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function buildMiniChartStats(rows) {
+      const total = rows.reduce((sum, row) => sum + row.total, 0);
+      const avg = total / rows.length;
+      const peak = rows.reduce((best, row) => row.total > best.total ? row : best, rows[0]);
+
+      return `
+        <div class="mini-chart-stats">
+          <div class="mini-chart-stat">
+            <label>Total Consumed</label>
+            <strong>${formatNumber(total)}</strong>
+            <span>Across selected period</span>
+          </div>
+          <div class="mini-chart-stat">
+            <label>Average / Day</label>
+            <strong>${formatNumber(avg)}</strong>
+            <span>Daily average</span>
+          </div>
+          <div class="mini-chart-stat">
+            <label>Peak Day</label>
+            <strong>${formatNumber(peak.total)}</strong>
+            <span>${dayFormat.format(peak.usageDate)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildLineChart(rows, options = {}) {
+      const width = options.minWidth === false ? (options.width || 420) : Math.max(options.width || 700, rows.length * 72);
+      const height = options.height || 280;
+      const padding = { top: 24, right: 22, bottom: 52, left: 48 };
+      const innerWidth = width - padding.left - padding.right;
+      const innerHeight = height - padding.top - padding.bottom;
+      const maxValue = Math.max(...rows.map((row) => row.total), 1);
+      const stepX = rows.length > 1 ? innerWidth / (rows.length - 1) : innerWidth / 2;
+      const points = rows.map((row, index) => {
+        const x = padding.left + (rows.length > 1 ? index * stepX : innerWidth / 2);
+        const y = padding.top + innerHeight - ((row.total / maxValue) * innerHeight);
+        return { ...row, x, y };
+      });
+
+      const linePath = points.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`).join(" ");
+      const areaPath = `${linePath} L ${points[points.length - 1].x} ${height - padding.bottom} L ${points[0].x} ${height - padding.bottom} Z`;
+      const ticks = 4;
+      const grid = Array.from({ length: ticks + 1 }, (_, index) => {
+        const y = padding.top + (innerHeight / ticks) * index;
+        const value = maxValue - ((maxValue / ticks) * index);
+        return `
+          <line x1="${padding.left}" y1="${y}" x2="${width - padding.right}" y2="${y}" stroke="rgba(84,65,51,0.12)" stroke-dasharray="4 6"></line>
+          <text x="${padding.left - 12}" y="${y + 4}" text-anchor="end" fill="#645c55" font-size="11">${formatNumber(value)}</text>
+        `;
+      }).join("");
+
+      const dots = points.map((point) => `
+        <circle
+          cx="${point.x}"
+          cy="${point.y}"
+          r="5.5"
+          fill="#ef7f4d"
+          data-date="${dayFormat.format(point.usageDate)}"
+          data-value="${formatNumber(point.total)}"
+          data-x="${point.x}"
+          data-y="${point.y}"
+          tabindex="0"
+        >
+          <title>${dayFormat.format(point.usageDate)}: ${formatNumber(point.total)}</title>
+        </circle>
+        <text x="${point.x}" y="${height - 20}" text-anchor="middle" fill="#645c55" font-size="11">${shortDayFormat.format(point.usageDate)}</text>
+      `).join("");
+
+      return `
+        <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Daily credit consumption chart">
+          <defs>
+            <linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="rgba(239, 127, 77, 0.34)"></stop>
+              <stop offset="100%" stop-color="rgba(239, 127, 77, 0.03)"></stop>
+            </linearGradient>
+          </defs>
+          ${grid}
+          <path d="${areaPath}" fill="url(#areaFill)"></path>
+          <path d="${linePath}" fill="none" stroke="#ef7f4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+          ${dots}
+        </svg>
+      `;
+    }
+
+    function attachChartTooltip() {
+      const svgs = elements.consumptionChart.querySelectorAll("svg");
+      if (!svgs.length) {
+        return;
+      }
+
+      const tooltip = elements.chartTooltip;
+      function showTooltip(target, svg) {
+        const cardRect = tooltip.parentElement.getBoundingClientRect();
+        const svgRect = svg.getBoundingClientRect();
+        const x = Number(target.dataset.x);
+        const y = Number(target.dataset.y);
+        const left = ((x / svg.viewBox.baseVal.width) * svgRect.width) + (svgRect.left - cardRect.left);
+        const top = ((y / svg.viewBox.baseVal.height) * svgRect.height) + (svgRect.top - cardRect.top);
+
+        tooltip.innerHTML = `<strong>${target.dataset.date}</strong><span>Consumption: ${target.dataset.value}</span>`;
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+        tooltip.style.opacity = "1";
+        tooltip.setAttribute("aria-hidden", "false");
+      }
+
+      function hideTooltip() {
+        tooltip.style.opacity = "0";
+        tooltip.setAttribute("aria-hidden", "true");
+      }
+
+      svgs.forEach((svg) => {
+        svg.querySelectorAll("circle[data-date]").forEach((dot) => {
+          dot.addEventListener("mouseenter", () => showTooltip(dot, svg));
+          dot.addEventListener("focus", () => showTooltip(dot, svg));
+          dot.addEventListener("mouseleave", hideTooltip);
+          dot.addEventListener("blur", hideTooltip);
+        });
+      });
+    }
+
+    function renderCreditsLeft() {
+      if (!state.creditsLeft.length) {
+        elements.creditsDateSelect.innerHTML = `<option>No data</option>`;
+        return;
+      }
+
+      elements.creditsDateSelect.innerHTML = state.creditsLeft.map((row) => `
+        <option value="${row.iso}">${dayFormat.format(row.date)}</option>
+      `).join("");
+
+      const todayIso = toIsoDay(new Date());
+      const currentRow = state.creditsLeft.find((row) => row.iso === todayIso) || state.creditsLeft[0];
+      elements.creditsDateSelect.value = currentRow.iso;
+      elements.creditsDateSelect.addEventListener("change", renderAbnormality);
+
+      elements.heroCreditsLeft.textContent = formatNumber(currentRow.total);
+      elements.heroCreditsLeftDate.textContent = currentRow.iso === todayIso
+        ? `As of today: ${dayFormat.format(currentRow.date)}`
+        : `Latest tracker date: ${dayFormat.format(currentRow.date)}`;
+    }
+
+    function renderWaterfallModels() {
+      const renderList = (items) => items.map((item) => `
+        <div class="waterfall-item">
+          <img class="waterfall-logo" src="${item.logo}" alt="${item.name} logo">
+          <span>${item.name}</span>
+        </div>
+      `).join("");
+
+      elements.emailWaterfall.innerHTML = renderList(WATERFALL_MODELS.email);
+      elements.phoneWaterfall.innerHTML = renderList(WATERFALL_MODELS.phone);
+      elements.partnerChargesTable.innerHTML = PARTNER_CREDIT_CHARGES.map((row) => `
+        <tr>
+          <td>${row.vendor}</td>
+          <td>${row.email}</td>
+          <td>${row.phone}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAbnormality() {
+      const alertRows = state.abnormality.filter((row) => {
+        const status = (row.status || "").trim().toLowerCase();
+        return status === "robust anomaly" || status === "possibly abnormal";
+      });
+
+      if (alertRows.length) {
+        elements.heroAlert.classList.remove("hidden");
+        elements.heroAlertList.classList.toggle("single", alertRows.length === 1);
+        elements.heroAlertList.innerHTML = alertRows.map((row) => `
+          <div class="hero-alert-item">
+            <strong>${row.vendor}</strong>
+            <span>${row.status}</span>
+            <span>Last consumption: ${formatNumber(row.lastConsumption)}</span>
+            <span>14-day avg: ${formatNumber(row.average14d)}</span>
+          </div>
+        `).join("");
+      } else {
+        elements.heroAlert.classList.add("hidden");
+        elements.heroAlertList.classList.remove("single");
+        elements.heroAlertList.innerHTML = "";
+      }
+
+      if (!state.creditsLeft.length) {
+        elements.statusList.innerHTML = `<div class="empty">No current credits-left rows were found.</div>`;
+        elements.statusSummary.textContent = "No current partner health could be determined.";
+        return;
+      }
+
+      const selectedIso = elements.creditsDateSelect.value || toIsoDay(new Date());
+      const currentRow = state.creditsLeft.find((row) => row.iso === selectedIso) || state.creditsLeft[0];
+      const partnerRows = currentRow.vendors
+        .slice()
+        .sort((a, b) => a.vendor.localeCompare(b.vendor))
+        .map((row) => ({
+          vendor: row.vendor,
+          creditsLeft: row.value,
+          healthy: row.value >= 10000,
+        }));
+      const lowRows = partnerRows.filter((row) => !row.healthy);
+
+      elements.statusSummary.textContent = lowRows.length
+        ? `${lowRows.length} partner${lowRows.length === 1 ? "" : "s"} below 10,000 credits on ${dayFormat.format(currentRow.date)}.`
+        : `All partners are at or above 10,000 credits on ${dayFormat.format(currentRow.date)}.`;
+      elements.statusList.innerHTML = partnerRows.map((row) => `
+        <div class="status-row">
+          <div>
+            <strong>${row.vendor}</strong>
+          </div>
+          <div class="status-meta">
+            <span>Current credits left: ${formatNumber(row.creditsLeft)}</span>
+          </div>
+          <div class="pill ${row.healthy ? "good" : "bad"}">${row.healthy ? "Healthy" : "Low"}</div>
+        </div>
+      `).join("");
+
+      elements.heroFlaggedCount.textContent = String(lowRows.length);
+      elements.heroFlaggedSummary.textContent = lowRows.length
+        ? `${lowRows.length} partner${lowRows.length === 1 ? "" : "s"} below 10,000 credits`
+        : "All partners above 10,000";
+    }
+
+    async function renderMetabaseEmbed() {
+      if (!elements.metabaseEmbedState || !elements.metabaseEmbedFrame) {
+        return;
+      }
+
+      elements.metabaseEmbedState.className = "embed-empty";
+      elements.metabaseEmbedState.textContent = "Loading embedded analytics dashboard.";
+      elements.metabaseEmbedState.classList.remove("hidden");
+      elements.metabaseEmbedFrame.classList.add("hidden");
+      elements.metabaseEmbedFrame.innerHTML = "";
+
+      try {
+        const response = await fetch("/api/metabase-token", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`Token request failed with status ${response.status}`);
+        }
+
+        const data = await response.json();
+        if (!data || !data.token) {
+          throw new Error("Token response did not include a token");
+        }
+
+        elements.metabaseEmbedFrame.innerHTML = `<metabase-dashboard token="${data.token}" with-title="true" with-downloads="true"></metabase-dashboard>`;
+        elements.metabaseEmbedFrame.classList.remove("hidden");
+        elements.metabaseEmbedState.classList.add("hidden");
+      } catch (error) {
+        console.error("Metabase embed failed to load.", error);
+        elements.metabaseEmbedState.className = "embed-empty error";
+        elements.metabaseEmbedState.textContent = "Metabase embed could not load. Make sure /api/metabase-token is available and METABASE_SECRET_KEY is configured.";
+      }
+    }
+
+    function attachEvents() {
+      elements.usageDate.addEventListener("change", applyDateFilters);
+      elements.rangeStartDate.addEventListener("change", applyDateFilters);
+      elements.rangeEndDate.addEventListener("change", applyDateFilters);
+      elements.dateFilterMode.addEventListener("change", () => {
+        updateDateFilterVisibility();
+        applyDateFilters();
+      });
+      elements.toggleAllVendors.addEventListener("click", () => {
+        const allSelected = state.selectedVendors.length === state.vendors.length && state.vendors.length > 0;
+        setAllVendorFilters(!allSelected);
+      });
+      elements.resetFilters.addEventListener("click", () => {
+        initFilters();
+        applyDateFilters();
+      });
+    }
+
+    async function loadDashboardResources() {
+      try {
+        const [consumptionRows, creditsLeftRows, abnormalityRows] = await Promise.all([
+          fetchCsvByGid(TAB_GIDS.consumption),
+          fetchCsvByGid(TAB_GIDS.creditsLeft),
+          fetchCsvByGid(TAB_GIDS.abnormality),
+        ]);
+
+        return {
+          consumptionRows,
+          creditsLeftRows,
+          abnormalityRows,
+          source: "live",
+        };
+      } catch (error) {
+        console.warn("Falling back to embedded CSV data.", error);
+        return {
+          consumptionRows: CONSUMPTION_DATA,
+          creditsLeftRows: CREDITS_LEFT_DATA,
+          abnormalityRows: ABNORMALITY_DATA,
+          source: "fallback",
+        };
+      }
+    }
+
+    async function init() {
+      try {
+        const {
+          consumptionRows,
+          creditsLeftRows,
+          abnormalityRows,
+          source,
+        } = await loadDashboardResources();
+
+        state.consumption = buildPivotRows(consumptionRows);
+        state.creditsLeft = buildPivotRows(creditsLeftRows).sort((a, b) => b.date - a.date);
+        state.abnormality = buildAbnormalityRows(abnormalityRows);
+
+        initFilters();
+        attachEvents();
+        applyDateFilters();
+        renderCreditsLeft();
+        renderWaterfallModels();
+        renderAbnormality();
+        await renderMetabaseEmbed();
+      } catch (error) {
+        console.error(error);
+        const message = `The dashboard could not parse the provided resources.`;
+        elements.consumptionChart.innerHTML = `<div class="error">${message}</div>`;
+        elements.statusList.innerHTML = `<div class="error">${message}</div>`;
+        await renderMetabaseEmbed();
+      }
+    }
+
+    init();
+    window.setInterval(() => window.location.reload(), 60 * 60 * 1000);
+  </script>
+</body>
+</html>
